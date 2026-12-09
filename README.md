@@ -14,7 +14,11 @@ previous neovim configs are in `bak`
 
 External Requirements:
 - Basic utils: `git`, `make`, `unzip`, C Compiler (`gcc`)
-- [ripgrep](https://github.com/BurntSushi/ripgrep#installation)
+- [ripgrep](https://github.com/BurntSushi/ripgrep#installation), [fd](https://github.com/sharkdp/fd#installation), tree-sitter-cli
+
+  ```bash
+  brew install ripgrep fd tree-sitter-cli
+  ```
 - Clipboard tool (pbcopy, xclip, xsel, win32yank, etc depending on platform)
 - A [Nerd Font](https://www.nerdfonts.com/): optional, provides various icons
   - if you have it set `vim.g.have_nerd_font` in `init.lua` to true
