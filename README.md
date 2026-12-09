@@ -81,6 +81,10 @@ sudo pacman -S --noconfirm --needed gcc make git ripgrep fd unzip neovim
 ```
 </details>
 
+`vim.pack` will install all the plugins from your config. Use
+`:lua vim.pack.update(nil, { offline = true })` to inspect plugin state and
+`:lua vim.pack.update()` to fetch updates.
+
 ### Notes/TODO
 
 * How to uninstall neovim and all plugins?
@@ -91,6 +95,7 @@ sudo pacman -S --noconfirm --needed gcc make git ripgrep fd unzip neovim
   * `rm -rf ~/.local/state/nvim`
 * What if I want to "uninstall" this configuration:
   * See [lazy uninstall](https://lazy.folke.io/usage#-uninstalling) information
+  * for vim pack Remove your config directory and local data directory (for example,`~/.config/nvim` and `~/.local/share/nvim`).
 * TODO split it into multiple files?
     * [kickstart-modular.nvim](https://github.com/dam9000/kickstart-modular.nvim)
     * [Restructure the configuration](https://github.com/nvim-lua/kickstart.nvim/issues/218)

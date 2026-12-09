@@ -1,25 +1,5 @@
 --[[
 
-=====================================================================
-==================== READ THIS BEFORE CONTINUING ====================
-=====================================================================
-========                                    .-----.          ========
-========         .----------------------.   | === |          ========
-========         |.-""""""""""""""""""-.|   |-----|          ========
-========         ||                    ||   | === |          ========
-========         ||   KICKSTART.NVIM   ||   |-----|          ========
-========         ||                    ||   | === |          ========
-========         ||                    ||   |-----|          ========
-========         ||:Tutor              ||   |:::::|          ========
-========         |'-..................-'|   |____o|          ========
-========         `"")----------------(""`   ___________      ========
-========        /::::::::::|  |::::::::::\  \ no mouse \     ========
-========       /:::========|  |==hjkl==:::\  \ required \    ========
-========      '""""""""""""'  '""""""""""""'  '""""""""""'   ========
-========                                                     ========
-=====================================================================
-=====================================================================
-
     You can use `:help lua-guide` as a
     reference for how Neovim integrates Lua.
     - :help lua-guide
@@ -64,14 +44,64 @@ vim.g.maplocalleader = ','
 -- Set to true if you have a Nerd Font installed and selected in the terminal
 vim.g.have_nerd_font = true
 
+-- plugin install stuff
+-- local gh = function(repo) return 'https://github.com/' .. repo end
+
 require 'options'
 require 'keymaps'
 
--- [[ Install `lazy.nvim` plugin manager ]]
-require 'lazy-bootstrap'
 
--- [[ Configure and install plugins ]]
-require 'lazy-plugins'
+-- ##################### NEW STUFF #############################
+
+-- plugins are all installed via the /plugin directory
+-- neovim discovers and executes them (in alphabetical order) automatically during startup.
+
+vim.api.nvim_create_autocmd('PackChanged', { callback = function(ev)
+  local name, kind = ev.data.spec.name, ev.data.kind
+  if name == 'nvim-treesitter' and kind == 'update' then
+    if not ev.data.active then vim.cmd.packadd('nvim-treesitter') end
+    vim.cmd('TSUpdate')
+  end
+end })
+
+-- plugin pre-reqs
+vim.pack.add({
+  -- telescope
+  'https://github.com/nvim-lua/plenary.nvim',
+  'https://github.com/nvim-telescope/telescope-fzf-native.nvim',
+  'https://github.com/nvim-telescope/telescope-ui-select.nvim',
+  'https://github.com/nvim-tree/nvim-web-devicons', -- optional, requires Nerd Font
+
+  -- neotree
+  -- "https://github.com/nvim-lua/plenary.nvim",
+  -- "https://github.com/nvim-tree/nvim-web-devicons", -- optional, requires Nerd Font
+  "https://github.com/MunifTanjim/nui.nvim",
+
+  -- lualine
+  -- "https://github.com/nvim-web-devicons"
+
+  -- nvim-autopairs
+  'https://github.com/hrsh7th/nvim-cmp',
+
+})
+
+-- config lite plugins
+vim.pack.add({
+  'https://github.com/nvim-treesitter/nvim-treesitter-context',
+  'https://github.com/nvim-lualine/lualine.nvim',
+})
+
+-- old plugins no longer used; for posterity?
+-- oil.nvim, better file explorer
+-- folke/lazydev.nvim -- lua lsp for neovim specific config/runtime/plugins/apis
+
+vim.cmd.colorscheme('miniwinter')
+require('mini.basics').setup()
+require('mini.surround').setup()
+vim.lsp.enable({ 'lua_ls' })
+
+
+-- ##################### END NEW STUFF #############################
 
 require 'autocmds'
 
