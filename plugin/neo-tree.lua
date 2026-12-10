@@ -24,3 +24,12 @@ require('neo-tree').setup({
 
 vim.keymap.set('n', '\\', ':Neotree reveal<CR>', {desc = 'NeoTree reveal'})
 
+-- open nvim tree if I pass in 0 args
+vim.api.nvim_create_autocmd('VimEnter', {
+  callback = function()
+    if vim.fn.argc(-1) == 0 then
+      vim.cmd("Neotree reveal")
+    end
+  end
+})
+

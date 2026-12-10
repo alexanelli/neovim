@@ -44,12 +44,6 @@ vim.g.maplocalleader = ','
 -- Set to true if you have a Nerd Font installed and selected in the terminal
 vim.g.have_nerd_font = true
 
--- plugin install stuff
--- local gh = function(repo) return 'https://github.com/' .. repo end
-
-require 'options'
-require 'keymaps'
-
 
 -- ##################### NEW STUFF #############################
 
@@ -64,50 +58,88 @@ vim.api.nvim_create_autocmd('PackChanged', { callback = function(ev)
   end
 end })
 
+--- Because most plugins are hosted on GitHub, you can use the helper
+--- function to have less repetition in the following sections.
+---@param repo string
+---@return string
+local function gh(repo) return 'https://github.com/' .. repo end
+
 -- plugin pre-reqs
 vim.pack.add({
   -- telescope
-  'https://github.com/nvim-lua/plenary.nvim',
-  'https://github.com/nvim-telescope/telescope-fzf-native.nvim',
-  'https://github.com/nvim-telescope/telescope-ui-select.nvim',
-  'https://github.com/nvim-tree/nvim-web-devicons', -- optional, requires Nerd Font
+  gh 'nvim-lua/plenary.nvim',
+  gh 'nvim-telescope/telescope-fzf-native.nvim',
+  gh 'nvim-telescope/telescope-ui-select.nvim',
+  gh 'nvim-tree/nvim-web-devicons', -- optional, requires Nerd Font
 
   -- neotree
   -- "https://github.com/nvim-lua/plenary.nvim",
   -- "https://github.com/nvim-tree/nvim-web-devicons", -- optional, requires Nerd Font
-  "https://github.com/MunifTanjim/nui.nvim",
+  gh 'MunifTanjim/nui.nvim',
 
   -- lualine
   -- "https://github.com/nvim-web-devicons"
 
   -- nvim-autopairs
-  'https://github.com/hrsh7th/nvim-cmp',
+  gh 'hrsh7th/nvim-cmp',
+
+  -- folke/todo-comments
+  -- nvim-lua/plenary.nvim
 
 })
 
 -- config lite plugins
 vim.pack.add({
-  'https://github.com/nvim-treesitter/nvim-treesitter-context',
-  'https://github.com/nvim-lualine/lualine.nvim',
+  gh 'tpope/vim-sleuth', -- auto detect tabstop and shiftwidth
+  gh 'nvim-treesitter/nvim-treesitter-context',
+  gh 'nvim-lualine/lualine.nvim',
+  gh 'folke/tokyonight.nvim',
+  gh 'folke/todo-comments.nvim',
+  gh 'wallpants/github-preview.nvim' --render mardown in browser ("github flavor")
 })
+
+vim.cmd.colorscheme 'tokyonight-night' -- you can further configure highlights via vim.cmd.hi
+
+-- folke/todo-comments.nvim
+vim.keymap.set('n', '<leader>st', '<cmd>TodoTelescope<cr>', { desc = '[S]earch [t]odo'})
+-- wallpants/github-preview.nvim
+vim.keymap.set('n', '<leader>tg', '<cmd>GithubPreviewToggle<cr>', { desc = '[t]oggle [g]ithub markdown renderer' })
 
 -- old plugins no longer used; for posterity?
 -- oil.nvim, better file explorer
 -- folke/lazydev.nvim -- lua lsp for neovim specific config/runtime/plugins/apis
 
-vim.cmd.colorscheme('miniwinter')
-require('mini.basics').setup()
-require('mini.surround').setup()
-vim.lsp.enable({ 'lua_ls' })
-
-
 -- ##################### END NEW STUFF #############################
 
-require 'autocmds'
+require 'options'
+require 'keymaps'
 
 -- ####################
 -- TODO
 -- ####################
+
+-- for lazy loading see:
+-- https://echasnovski.com/blog/2026-03-13-a-guide-to-vim-pack#lazy-loading
+
+
+-- render markdown in vim buffer
+-- this thing is being weird for whatever reason so I'm turning it off for now
+-- {
+--   'MeanderingProgrammer/render-markdown.nvim',
+--   dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' },
+--   -- only load this plugin when I open a markdown file
+--   -- TODO: maybe try using `ft = {markdown}` instead for a less hacky version?
+--   -- turnin this off for now, I can always toggle it on manually?
+--   event = {'BufRead *.md'},
+--   keys = {
+--     { '<leader>tm', '<cmd>RenderMarkdown buf_toggle<cr>', desc = '[t]oggle [m]arkdown renderer' }
+--   },
+--   config = function ()
+--     require('render-markdown').setup({
+--       anti_conceal = { enabled = false },
+--     })
+--   end
+-- },
 
 -- maybe try relative line numbers for better jumping?
 -- I don't really do jumping rn so it'd be a habit change
